@@ -8,16 +8,17 @@
 <body>
     <% include navbar %>
 
-    <div class="container">
+<div class="container">
         <div class="row">
             <div class="col-sm-8 col-sm-offset-2 text-center"></div>
             <h1 class="single-recipe-title">
+                <%= parsedData.title %>
             </h1>
 
-            <h3 class="single-recipe-title"> </h3>
+            <h3 class="single-recipe-title">
+                <% parsedData.strTags %>  </h3>
 
-            <img src="" />
-
+           <img src="<%= parsedData.strMealThumb %>/small" alt="<%= parsedData.strMeal %>" class="img-fluid" />
             <p class="overview-header">Recipe Details: <span class="single-recipe-overview">
 
             </span>
@@ -25,7 +26,7 @@
             </div>
             </div>
         </div>
-    </div>
+</div>
     
 </body>
 </html>
