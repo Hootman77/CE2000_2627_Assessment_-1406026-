@@ -3,7 +3,6 @@ var router = express.Router();
 
 
 const request = require('request');
-const APIkey = '1fb720b97cc13e580c2c35e1138f90f8';
 const apiBaseUrl = 'https://www.themealdb.com/api/json/v1/1';
 const imageBaseUrl = 'http://image.tmdb.org/t/p/w300'
 
@@ -23,5 +22,16 @@ router.get('/', function(req, res, next) {
     });
   });
 });
+
+router.get('/meal/:id', (req, res, next) => {
+  const recipeId = req.params.id;
+  const recipeUrl = `${apiBaseUrl}/lookup.php?i=${recipeId}`;
+  request.get(recipeUrl, (error, response, body) => {
+    const parsedData = JSON.parse(body)
+    res.render('single-recipe', {
+      parsedData: parsedData
+    })
+  })
+})
 
 module.exports = router;
