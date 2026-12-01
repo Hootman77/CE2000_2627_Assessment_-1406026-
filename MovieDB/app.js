@@ -9,7 +9,15 @@ var indexRouter = require('./routes/index');
 
 var app = express();
 const helmet = require('helmet');
-app.use(helmet());
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      ...helmet.contentSecurityPolicy.getDefaultDirectives(),
+      'img-src': ["'self'", 'data:', 'https://www.themealdb.com']
+    }
+  }
+}));
+
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));

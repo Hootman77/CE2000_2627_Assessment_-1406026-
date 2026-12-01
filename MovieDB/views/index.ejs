@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<title>	Movie Lookup </title>
+	<title>Recipe Finder</title>
 	<% include head %>
 </head>
 <body>
@@ -11,10 +11,18 @@
 	<div class="container">
 		<div class="row">
 			<div class="col-sm-12">
-				<h1></h1>
+				<h1>Meals</h1>
 			</div>
 				<div class="col-sm-12">
-	 
+				
+  			<% meals.forEach((meal) => { %>
+				<div class="col-sm-3">
+				<img src="<%= meal.strMealThumb %>" alt="<%= meal.strMeal %>" style="width:200px">
+				<h5><%= meal.strMeal %></h5>
+				<%= meal.strCategory %> · <%= meal.strArea %>
+				</div>
+  			<% }); %>
+</div>	
 			</div>
 		</div>
 	</div>
