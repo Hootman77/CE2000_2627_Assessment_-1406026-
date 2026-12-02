@@ -31,4 +31,9 @@ router.get('/meal/:id', (req, res, next) => {
   });
 });
 
+router.post('/search', (req, res, next) => {
+  const userSearchTerm = req.body.recipeSearch;
+  const cat = req.body.cat;
+})
+
 module.exports = router;
