@@ -15,7 +15,7 @@
 			</div>
 				<div class="col-sm-12">
 				
-  			<% meals.forEach((meal) => { %>
+  			<% parsedData.forEach((meal) => { %>
 				<div class="col-sm-3">
 				<a href="/meal/<%= meal.idMeal %>"><img src="<%= meal.strMealThumb %>" alt="<%= meal.strMeal %>" style="width:200px"></a>
 				<h5><%= meal.strMeal %></h5>

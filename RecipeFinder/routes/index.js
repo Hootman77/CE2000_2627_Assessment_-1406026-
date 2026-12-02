@@ -8,13 +8,21 @@ const apiBaseUrl = 'https://www.themealdb.com/api/json/v1/1';
 
 
 /* GET home page. */
-router.get('/', function(req, res, next) {
-  const url = `${apiBaseUrl}/search.php?s=chicken`;
+
+router.use((req, res, next) => {
+  res.locals.search = '';
+  next();
+});
+
+router.get('/', (req, res) => {
+  const search = req.query.search || 'chicken';
+  const url = `${apiBaseUrl}/search.php?s=${encodeURIComponent(search)}`;
 
   request.get(url, (error, response, body) => {
-    const parsedData = JSON.parse(body);
+    const parsed = JSON.parse(body);
     res.render('index', {
-      meals: parsedData.meals
+      parsedData: parsed.meals || [],
+      search
     });
   });
 });
@@ -30,10 +38,5 @@ router.get('/meal/:id', (req, res, next) => {
     });
   });
 });
-
-router.post('/search', (req, res, next) => {
-  const userSearchTerm = req.body.recipeSearch;
-  const cat = req.body.cat;
-})
 
 module.exports = router;

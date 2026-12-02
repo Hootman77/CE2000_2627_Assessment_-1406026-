@@ -9,19 +9,12 @@
     </ul>
     <ul class="nav navbar-nav navbar-right">
       <li>
-          <form action="/search?source=hp" method="post" id="search-form" class="form-inline">
-
-            <div class="form-group">
-              <select name="cat" class="form-control" id="cat">
-                <option value="movie">Recipe Title</option>
-                <option value="person">Category</option>
-              </select>
+        <form action="/" method="GET" class="search-form">
+          <input type="text" name="search" value="<%= search %>" placeholder="Search recipes" class="search-input">
+          <button type="submit" class="search-button">Search</button>
+        </form>
             </div>
-              
-              <input type="text" id="recipe" placeholder="Search" name="recipeSearch" />
-
-
-            <input type="submit" class="btn btn-primary" />
+            
           </form>
       </li>      
     </ul>
