@@ -12,14 +12,16 @@
         <div class="row">
             <div class="col-sm-8 col-sm-offset-2 text-center"></div>
             <h1 class="single-recipe-title">
-                <%= parsedData.title %>
+                <%= parsedData.strMeal %>
             </h1>
 
-            <h3 class="single-recipe-title">
-                <% parsedData.strTags %>  </h3>
+            
 
            <img src="<%= parsedData.strMealThumb %>/small" alt="<%= parsedData.strMeal %>" class="img-fluid" />
-            <p class="overview-header">Recipe Details: <span class="single-recipe-overview">
+            <p class="single-recipe-overview" style="white-space: pre-line;">
+                <span class="overview-header">Recipe Details:</span>
+                    <%= parsedData.strInstructions %>
+</p>
 
             </span>
         </p>
